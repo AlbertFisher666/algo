@@ -3,9 +3,6 @@
 A small algorithm library. One file per structure.
 No frameworks, no dependencies, 80s C-flavoured C++.
 
-**Status:** v1.0.2 - experiment, not a product. Private repo:
-https://github.com/AlbertFisher666/algo
-
 ## Requirements
 
 - g++ with C++17
@@ -339,8 +336,10 @@ and pull request. `make test` includes unit tests and golden REPL
 tests. Same skeleton as `cpvm-cpp`: checkout, compiler version,
 build, test.
 
+## Version
+
+v1.0.2 - current release (see git tags). Logic unchanged from v1.0.
+
 ## License
 
-MIT. See `LICENSE`.
-
-Copyright (c) 2026 Albert Ghosting Frangle (Albert Fisher)
+MIT. See LICENSE.
