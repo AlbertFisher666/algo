@@ -342,4 +342,6 @@ v1.0.2 - current release (see git tags). Logic unchanged from v1.0.
 
 ## License
 
-MIT. See LICENSE.
+This project is licensed under the **GNU General Public License v3.0 (GPLv3)**.
+
+**Note on prior versions:** Versions of this project released prior to this change were licensed under the MIT License. The rights granted for those prior versions under the MIT License remain in effect and cannot be revoked. Only new versions released under GPLv3 are subject to GPLv3 terms.
