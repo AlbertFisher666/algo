@@ -29,6 +29,7 @@ static void test_insert_empty(void) {
     assert(t.root->key == 5);
     assert(t.root->left == NULL);
     assert(t.root->right == NULL);
+    tree_free(&t);
 }
 
 static void test_insert_basic(void) {
@@ -51,6 +52,7 @@ static void test_insert_basic(void) {
     assert(t.root->left->right->key == 4);
     assert(t.root->right->left->key == 7);
     assert(t.root->right->right->key == 9);
+    tree_free(&t);
 }
 
 static void test_insert_duplicate(void) {
@@ -60,6 +62,7 @@ static void test_insert_duplicate(void) {
     assert(tree_insert(&t, 5) == 0);
     assert(tree_insert(&t, 5) == -1);  /* duplicate */
     assert(t.size == 1);
+    tree_free(&t);
 }
 
 static void test_find(void) {
