@@ -258,6 +258,18 @@ extension only warns.
   Save writes in-order for the tree, head-to-tail for the list,
   bucket order for the hash.
 
+## Limitations
+
+- `tree_height`, `tree_print`, `tree_free` are recursive. On degenerate
+  trees (e.g. keys inserted in sorted order) they may overflow the stack.
+  `tree_insert` and `tree_remove` are iterative and are not affected.
+- `--exec` strings longer than 1023 characters are silently truncated.
+  `--script` lines longer than 255 characters are truncated by fgets.
+- `draw_hash` computes `size * 100` as `int`; with very large `size`
+  this can overflow. Acceptable for REPL-sized tables.
+- `hash` has fixed capacity and no resize. `capacity` is set at
+  `hash_init` and never changes.
+
 ## Tests
 
     make test
