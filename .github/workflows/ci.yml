@@ -18,3 +18,17 @@ jobs:
 
       - name: Test
         run: make test
+
+  sanitize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compiler
+        run: g++ --version
+
+      - name: Build (asan)
+        run: make clean && make CXXFLAGS="-std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer"
+
+      - name: Test (asan)
+        run: make test CXXFLAGS="-std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer"

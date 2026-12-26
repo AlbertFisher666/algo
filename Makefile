@@ -2,7 +2,8 @@
 # 80s C-flavoured C++ - build rules.
 
 CXX      := g++
-CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -I include
+CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra
+CPPFLAGS ?= -I include
 BUILD    := build
 
 LIB_SRCS := src/tree.cpp src/list.cpp src/hash.cpp \
@@ -23,13 +24,13 @@ $(BUILD):
 	mkdir -p $(BUILD)
 
 $(BUILD)/%.o: src/%.cpp | $(BUILD)
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
 
 $(REPL_BIN): $(REPL_SRC) $(LIB_OBJS) | $(BUILD)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $^ -o $@
 
 $(BUILD)/%_test: tests/%_test.cpp $(LIB_OBJS) | $(BUILD)
-	$(CXX) $(CXXFLAGS) $< $(LIB_OBJS) -o $@
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LIB_OBJS) -o $@
 
 repl: $(REPL_BIN)
 
